@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IA Immobilier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🏠 IA Recommandation de Maisons</h1>
+    <p>Simulation avec algorithme ε-greedy</p>
+
+    <table>
+        <tr>
+            <th>Epsilon</th>
+            <th>% Appartement choisi</th>
+            <th>Taux de clics</th>
+            <th>Performance</th>
+        </tr>
+
+        {% for r in resultats %}
+        <tr>
+            <td>{{ r.epsilon }}</td>
+            <td>{{ "%.1f"|format(r.taux_appartement) }}%</td>
+            <td>{{ "%.1f"|format(r.clics) }}%</td>
+            <td>
+                <div class="barre" style="width: {{ r.clics * 2 }}px;"></div>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="card">
+        <h2>📊 Conclusion</h2>
+        <p>
+            L'IA apprend à recommander les meilleures maisons.
+            Un epsilon faible permet plus d'exploitation,
+            tandis qu'un epsilon élevé favorise l'exploration.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
